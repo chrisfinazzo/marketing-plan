@@ -22,7 +22,7 @@ preview:
 proof: duplicates passive weasels spelling
 
 spelling:
-	aspell --lang=en --mode=sgml list < $(HTML)
+	aspell --lang=en --mode=html list < $(HTML)
 
 weasels:
 	weasel-words.sh $(HTML)
