@@ -1,19 +1,28 @@
-pdf:
-	weasyprint christopher-m-finazzo-marketing-plan.html christopher-m-finazzo-marketing-plan.pdf
+.DELETE_ON_ERROR:
+.PHONY: pdf duplicates passive preview proof spelling weasels
+
+NAME := christopher-m-finazzo-marketing-plan
+HTML := $(NAME).html
+PDF  := $(NAME).pdf
+
+pdf: $(PDF)
+
+$(PDF): $(HTML) css/style.css
+	weasyprint "$<" "$@"
 
 duplicates:
-	duplicates.pl christopher-m-finazzo-marketing-plan.html
+	duplicates.pl $(HTML)
 
 passive:
-	passive-voice.sh christopher-m-finazzo-marketing-plan.html
+	passive-voice.sh $(HTML)
 
 preview:
-	bbedit --preview christopher-m-finazzo-marketing-plan.html
+	bbedit --preview $(HTML)
 
 proof: duplicates passive weasels spelling
 
 spelling:
-	aspell --lang=en --mode=sgml list < christopher-m-finazzo-marketing-plan.html
+	aspell --lang=en --mode=sgml list < $(HTML)
 
 weasels:
-	weasel-words.sh christopher-m-finazzo-marketing-plan.html
+	weasel-words.sh $(HTML)
